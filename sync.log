@@ -1,0 +1,3 @@
+=== SYNC START 2026-12-11 02:01:00 ===
+/data/market_sync.sh: line 6: rsync: command not found
+/data/market_sync.sh: line 7: rsync: command not found
