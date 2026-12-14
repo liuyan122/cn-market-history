@@ -1,0 +1,29 @@
+name: eltdx-connectivity-test
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: probe
+        run: |
+          pip install -q eltdx pandas
+          python - <<'PYEOF'
+          from eltdx import TdxClient
+          cl = TdxClient()
+          cl.connect()
+          m = cl.bars.get(["600000","000001"], period="day", count=5)
+          s = m["sh600000"]
+          b = s.bars[-1]
+          print("BAR:", b.time, b.close)
+          r = cl.corporate.adjustment_factors(["600519"])
+          print("ADJ events:", len(r.responses[0].items))
+          st = cl.codes.st()
+          print("ST count:", len(st))
+          cl.close()
+          print("ALL-OK")
+          PYEOF
